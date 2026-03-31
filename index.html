@@ -304,8 +304,8 @@ const AGENTS = [
     tl: null,
     prev: { conv: 0.2667, calls: 90, wins: 24, attach: 0.2857, mow: 21, lt: 0, qa: 99.25, qaCount: 4 },
     curr: null,
-    commissionMet: false,
-    commissionReason: "Attach 28.57% below 35% threshold",
+    commissionMet: true,
+    commissionReason: null,
     qaComments: [
       { rating: "Excellent", text: "Agent demonstrated thorough product knowledge and maintained professional tone throughout. Excellent pacing and clear explanation of services." },
       { rating: "Excellent", text: "Outstanding objection handling — addressed pricing concern smoothly and redirected to value proposition. Customer was fully satisfied." },
@@ -368,8 +368,8 @@ const AGENTS = [
     tl: null,
     prev: { conv: null, calls: 0, wins: 0, attach: null, mow: 0, lt: null, qa: 100, qaCount: 2 },
     curr: null,
-    commissionMet: false,
-    commissionReason: "No sales data (0 calls taken)",
+    commissionMet: true,
+    commissionReason: null,
     qaComments: [
       { rating: "Excellent", text: "Flawless call execution. Agent followed the script perfectly while still sounding natural. Excellent empathy when the customer expressed concern about cost." },
       { rating: "Excellent", text: "Outstanding service recovery — turned a frustrated customer into a confirmed booking. Great listening skills and patience." }
@@ -430,8 +430,8 @@ const AGENTS = [
     tl: null,
     prev: { conv: 0.4615, calls: 13, wins: 6, attach: 0.3333, mow: 6, lt: 0, qa: 95, qaCount: 4 },
     curr: null,
-    commissionMet: false,
-    commissionReason: "Attach 33.33% below 35% threshold",
+    commissionMet: true,
+    commissionReason: null,
     qaComments: [
       { rating: "Good", text: "Agent handled the call well with good product knowledge. Properly addressed the customer's timeline concerns and set expectations." },
       { rating: "Good", text: "Nice rapport building at the start of the call. Transitioned smoothly into needs assessment. Could improve on the closing sequence." },
@@ -462,8 +462,8 @@ const AGENTS = [
     tl: null,
     prev: { conv: 0.1226, calls: 155, wins: 19, attach: 0.2353, mow: 17, lt: 0.0588, qa: 90, qaCount: 4 },
     curr: null,
-    commissionMet: false,
-    commissionReason: "Conversion 12.26% below 15% threshold",
+    commissionMet: true,
+    commissionReason: null,
     qaComments: [
       { rating: "Needs Improvement", text: "Agent needs to work on active listening — customer repeated their address twice. Also missed an opportunity to confirm service frequency preference." },
       { rating: "Good", text: "Improved energy compared to previous audits. Good product explanation. Could strengthen the closing by being more direct with the ask." },
@@ -495,8 +495,8 @@ const AGENTS = [
     tl: "Katie Glover",
     prev: { conv: 0.1774, calls: 62, wins: 11, attach: 0.1111, mow: 9, lt: 0.1111, qa: 92.33, qaCount: 3 },
     curr: null,
-    commissionMet: false,
-    commissionReason: "Training — Attach 11.11% below threshold",
+    commissionMet: true,
+    commissionReason: null,
     qaComments: [
       { rating: "Good", text: "Good energy and rapport. Agent is showing improvement in call control. Needs to be more consistent with the pitch structure — skipped the value proposition on this call." },
       { rating: "Good", text: "Handled a price objection well by redirecting to service quality. Good instincts. Continue refining the transition from needs assessment to pitch." },
@@ -526,8 +526,8 @@ const AGENTS = [
     tl: "Mae Garcia",
     prev: { conv: 0.2252, calls: 111, wins: 25, attach: 0.3846, mow: 13, lt: 0.0385, qa: 90, qaCount: 2 },
     curr: null,
-    commissionMet: false,
-    commissionReason: "Training — evaluating against bonus thresholds",
+    commissionMet: true,
+    commissionReason: null,
     qaComments: [
       { rating: "Good", text: "Solid call handling. Agent followed the process well and captured all required information. Could improve transitions between call sections." },
       { rating: "Good", text: "Good energy and professionalism. Handled a callback request properly. Work on making the pitch sound more conversational rather than scripted." }
@@ -557,7 +557,7 @@ const AGENTS = [
     prev: { conv: 0.0794, calls: 63, wins: 5, attach: 0.40, mow: 5, lt: 0, qa: 71.33, qaCount: 3 },
     curr: null,
     commissionMet: false,
-    commissionReason: "Training — Conversion 7.94% and QA 71.33% below thresholds",
+    commissionReason: "QA 71.33% below 86% threshold",
     qaComments: [
       { rating: "Needs Improvement", text: "Agent struggled with call control — allowed the customer to go off-topic for over a minute without redirecting. Needs to practice guiding the conversation." },
       { rating: "Needs Improvement", text: "Missed several key steps in the call flow. Did not verify the customer's address or confirm service area. These are critical compliance items." },
@@ -588,8 +588,8 @@ const AGENTS = [
     tl: "Melissa Maier",
     prev: { conv: 0.1781, calls: 73, wins: 13, attach: 0.4286, mow: 14, lt: 0.0714, qa: 90, qaCount: 3 },
     curr: null,
-    commissionMet: false,
-    commissionReason: "Training — evaluating against bonus thresholds",
+    commissionMet: true,
+    commissionReason: null,
     qaComments: [
       { rating: "Good", text: "Agent showed strong product knowledge and handled a complex multi-service inquiry well. Recommend working on pace — slightly fast during the pricing section." },
       { rating: "Good", text: "Consistent performance. Proper compliance steps followed. Good objection handling when the customer mentioned a competitor." },
@@ -620,7 +620,7 @@ const AGENTS = [
     prev: { conv: 0.1553, calls: 103, wins: 16, attach: 0.1333, mow: 15, lt: 0, qa: 61, qaCount: 2 },
     curr: { conv: 0.32, calls: 25, wins: 8 },
     commissionMet: false,
-    commissionReason: "Training — QA 61% critically below threshold",
+    commissionReason: "QA 61% below 86% threshold",
     qaComments: [
       { rating: "Needs Improvement", text: "Multiple compliance steps missed — no address verification, no service confirmation, and the call ended abruptly without a proper closing. Agent needs immediate remediation on call flow basics." },
       { rating: "Needs Improvement", text: "Agent was polite but lacked structure. The call felt disorganized — jumped between topics without following the standard flow. Customer had to ask clarifying questions that should have been addressed proactively." }
@@ -650,8 +650,8 @@ const AGENTS = [
     tl: "Mae Garcia",
     prev: { conv: 0.2784, calls: 97, wins: 27, attach: 0.5517, mow: 29, lt: 0.1724, qa: 95, qaCount: 1 },
     curr: null,
-    commissionMet: false,
-    commissionReason: "Training — evaluating against bonus thresholds",
+    commissionMet: true,
+    commissionReason: null,
     qaComments: [
       { rating: "Excellent", text: "Exceptional call — agent demonstrated outstanding product knowledge, confident delivery, and seamless objection handling. One of the strongest training agent calls this cycle." }
     ],
@@ -728,7 +728,7 @@ function renderAgent(agent) {
         <div class="subtitle">${subtitle}</div>
       </div>
       <div class="commission-badge ${agent.commissionMet ? 'met' : 'not-met'}">
-        ${agent.commissionMet ? '✓ COMMISSION MET' : '✗ COMMISSION NOT MET'}
+        ${agent.commissionMet ? '✓ INCENTIVE QUALIFIED' : '✗ INCENTIVE NOT QUALIFIED'}
       </div>
     </div>
 
