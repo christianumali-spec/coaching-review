@@ -43,7 +43,10 @@
     align-items: center;
     gap: 16px;
   }
-  .cycle-badge {
+  .cycle-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     background: #2a2d3e;
     border: 1px solid #3a3d4e;
     border-radius: 8px;
@@ -51,7 +54,22 @@
     font-size: 13px;
     color: #a0a4b8;
   }
-  .cycle-badge strong { color: #fff; }
+  .cycle-filter label { font-weight: 600; }
+  .cycle-filter input[type="date"] {
+    background: #1a1d2e;
+    border: 1px solid #3a3d4e;
+    border-radius: 6px;
+    padding: 4px 8px;
+    color: #fff;
+    font-size: 13px;
+    font-family: 'Inter', system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .cycle-filter input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+  }
+  .cycle-filter span { color: #8b8fa3; }
 
   /* ── Agent Tabs ── */
   .agent-tabs {
@@ -287,7 +305,12 @@
     <p>Team Lead: Christian Umali</p>
   </div>
   <div class="topbar-right">
-    <div class="cycle-badge">Cycle: <strong>3/15/2026 – 3/28/2026</strong></div>
+    <div class="cycle-filter">
+      <label>Cycle:</label>
+      <input type="date" id="cycleStart" value="2026-03-15">
+      <span>–</span>
+      <input type="date" id="cycleEnd" value="2026-03-28">
+    </div>
   </div>
 </div>
 
@@ -698,7 +721,15 @@ function ratingDotClass(rating) {
   return 'rating-ni';
 }
 
+function getCycleDates() {
+  const s = document.getElementById('cycleStart').value;
+  const e = document.getElementById('cycleEnd').value;
+  const fmt = d => { const [y,m,dd] = d.split('-'); return `${parseInt(m)}/${parseInt(dd)}/${y}`; };
+  return { start: fmt(s), end: fmt(e), label: `${fmt(s)} – ${fmt(e)}` };
+}
+
 function renderAgent(agent) {
+  const cycle = getCycleDates();
   const p = agent.prev;
   const convDisplay = p.conv !== null ? fmtPct(p.conv) : '—';
   const attachDisplay = p.attach !== null ? fmtPct(p.attach) : '—';
@@ -732,7 +763,7 @@ function renderAgent(agent) {
       </div>
     </div>
 
-    <div class="section-title">📊 Previous Cycle Metrics (3/15 – 3/28)</div>
+    <div class="section-title">📊 Cycle Metrics (${cycle.label})</div>
     <div class="metrics-grid">
       <div class="metric-card">
         <div class="label">Conversion</div>
@@ -811,6 +842,11 @@ function renderAgent(agent) {
 function init() {
   const tabsEl = document.getElementById('agentTabs');
   const contentEl = document.getElementById('agentContent');
+  let activeAgent = AGENTS[0];
+
+  function renderCurrent() {
+    contentEl.innerHTML = renderAgent(activeAgent);
+  }
 
   AGENTS.forEach((agent, idx) => {
     const tab = document.createElement('div');
@@ -819,12 +855,16 @@ function init() {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.agent-tab').forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-      contentEl.innerHTML = renderAgent(agent);
+      activeAgent = agent;
+      renderCurrent();
     });
     tabsEl.appendChild(tab);
   });
 
-  contentEl.innerHTML = renderAgent(AGENTS[0]);
+  document.getElementById('cycleStart').addEventListener('change', renderCurrent);
+  document.getElementById('cycleEnd').addEventListener('change', renderCurrent);
+
+  renderCurrent();
 }
 
 init();
