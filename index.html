@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lawn District — Coaching Review</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #0f1117;
+    color: #e0e0e0;
+    min-height: 100vh;
+  }
+
+  /* ── Top Bar ── */
+  .topbar {
+    background: linear-gradient(135deg, #1a1d2e 0%, #252940 100%);
+    padding: 20px 32px;
+    border-bottom: 1px solid #2a2d3e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .topbar-left h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+  .topbar-left p {
+    font-size: 13px;
+    color: #8b8fa3;
+    margin-top: 2px;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .cycle-badge {
+    background: #2a2d3e;
+    border: 1px solid #3a3d4e;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: #a0a4b8;
+  }
+  .cycle-badge strong { color: #fff; }
+
+  /* ── Agent Tabs ── */
+  .agent-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 16px 32px;
+    background: #13151f;
+    border-bottom: 1px solid #1e2030;
+    overflow-x: auto;
+  }
+  .agent-tab {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #1a1d2e;
+    color: #8b8fa3;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .agent-tab:hover { background: #252940; color: #c0c4d8; }
+  .agent-tab.active {
+    background: #3b82f6;
+    color: #fff;
+    border-color: #5b9cf6;
+  }
+  .agent-tab.training::after {
+    content: ' ★';
+    color: #f59e0b;
+    font-size: 11px;
+  }
+  .agent-tab.active.training::after { color: #fde68a; }
+
+  /* ── Content ── */
+  .content { padding: 24px 32px; max-width: 1100px; margin: 0 auto; }
+
+  .agent-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .agent-avatar {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800;
+    color: #fff;
+  }
+  .agent-header h2 { font-size: 24px; font-weight: 800; color: #fff; }
+  .agent-header .subtitle { font-size: 13px; color: #8b8fa3; }
+  .commission-badge {
+    margin-left: auto;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .commission-badge.met { background: #16a34a22; color: #4ade80; border: 1px solid #16a34a55; }
+  .commission-badge.not-met { background: #dc262622; color: #f87171; border: 1px solid #dc262655; }
+
+  /* ── Metric Cards ── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .metric-card {
+    background: #1a1d2e;
+    border: 1px solid #2a2d3e;
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .metric-card .label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #8b8fa3;
+    margin-bottom: 8px;
+  }
+  .metric-card .value {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .metric-card .detail {
+    font-size: 12px;
+    color: #8b8fa3;
+  }
+  .met-color { color: #4ade80; }
+  .not-met-color { color: #f87171; }
+  .neutral-color { color: #fbbf24; }
+
+  /* ── Insight Cards ── */
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin: 28px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .insight-card {
+    background: #1a1d2e;
+    border-radius: 12px;
+    padding: 18px;
+    border-left: 4px solid;
+  }
+  .insight-card.great { border-color: #4ade80; }
+  .insight-card.improve { border-color: #f87171; }
+  .insight-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .insight-card.great h4 { color: #4ade80; }
+  .insight-card.improve h4 { color: #f87171; }
+  .insight-card p { font-size: 13px; color: #b0b4c8; line-height: 1.5; }
+
+  /* ── QA Quote Cards ── */
+  .qa-quotes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .qa-quote {
+    background: #1a1d2e;
+    border: 1px solid #2a2d3e;
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .qa-quote .rating-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .rating-excellent { background: #4ade80; }
+  .rating-good { background: #3b82f6; }
+  .rating-ni { background: #f87171; }
+  .qa-quote .quote-text { font-size: 13px; color: #b0b4c8; line-height: 1.5; }
+  .qa-quote .quote-rating {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  /* ── Action Items ── */
+  .action-items {
+    background: #1a1d2e;
+    border: 1px solid #2a2d3e;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+  .action-items h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fbbf24;
+    margin-bottom: 10px;
+  }
+  .action-items ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .action-items li {
+    font-size: 13px;
+    color: #b0b4c8;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .action-items li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #fbbf24;
+    font-weight: 700;
+  }
+
+  /* ── Form CTA ── */
+  .form-cta {
+    display: block;
+    text-align: center;
+    margin: 24px 0 40px;
+    padding: 16px 28px;
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px #3b82f644;
+  }
+  .form-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px #3b82f666;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 700px) {
+    .topbar, .agent-tabs, .content { padding-left: 16px; padding-right: 16px; }
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .insights-grid { grid-template-columns: 1fr; }
+    .agent-header h2 { font-size: 20px; }
+    .commission-badge { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <h1>🌿 Lawn District — Coaching Review</h1>
+    <p>Team Lead: Christian Umali</p>
+  </div>
+  <div class="topbar-right">
+    <div class="cycle-badge">Cycle: <strong>3/15/2026 – 3/28/2026</strong></div>
+  </div>
+</div>
+
+<div class="agent-tabs" id="agentTabs"></div>
+<div class="content" id="agentContent"></div>
+
+<script>
+const AGENTS = [
+  {
+    name: "Alfredo Zozobrado",
+    initials: "AZ",
+    color: "#3b82f6",
+    training: false,
+    tl: null,
+    prev: { conv: 0.2667, calls: 90, wins: 24, attach: 0.2857, mow: 21, lt: 0, qa: 99.25, qaCount: 4 },
+    curr: null,
+    commissionMet: false,
+    commissionReason: "Attach 28.57% below 35% threshold",
+    qaComments: [
+      { rating: "Excellent", text: "Agent demonstrated thorough product knowledge and maintained professional tone throughout. Excellent pacing and clear explanation of services." },
+      { rating: "Excellent", text: "Outstanding objection handling — addressed pricing concern smoothly and redirected to value proposition. Customer was fully satisfied." },
+      { rating: "Good", text: "Solid call overall. Could improve on the closing technique — hesitated slightly before asking for the sale, but still converted." },
+      { rating: "Excellent", text: "Perfect call flow and great rapport building. Used customer's name naturally and confirmed all details accurately." }
+    ],
+    insights: {
+      great: [
+        { title: "QA Excellence", text: "99.25% QA average across 4 audits is outstanding — nearly perfect. Your call quality and professionalism are top-tier on the team." },
+        { title: "Solid Conversion", text: "26.67% conversion is well above the 15% bonus threshold. You're closing more than 1 in 4 calls, which shows strong sales technique." }
+      ],
+      improve: [
+        { title: "Attach Rate Needs Work", text: "28.57% attach is below the 35% bonus threshold. You're converting well but not attaching enough add-on services. Focus on presenting upsells earlier in the call." },
+        { title: "Lawn Treatment at 0%", text: "No lawn treatments attached this cycle. Make LT part of your pitch flow — mention it as a natural next step after mowing confirmation." }
+      ],
+      actions: [
+        "Practice your attach pitch — mention add-on services right after the customer confirms mowing.",
+        "Aim for at least 1 lawn treatment per 5 mowing wins to start building LT momentum.",
+        "Keep your QA standards exactly where they are — you're the benchmark for the team."
+      ]
+    }
+  },
+  {
+    name: "Elmer Magalso",
+    initials: "EM",
+    color: "#8b5cf6",
+    training: false,
+    tl: null,
+    prev: { conv: 0.2053, calls: 151, wins: 31, attach: 0.3529, mow: 34, lt: 0.0588, qa: 93.75, qaCount: 4 },
+    curr: null,
+    commissionMet: true,
+    commissionReason: null,
+    qaComments: [
+      { rating: "Good", text: "Good call — agent covered all key points and handled the customer's scheduling question well. Minor opportunity to be more proactive about upselling." },
+      { rating: "Needs Improvement", text: "Missed opportunity to address the customer's hesitation. Should have probed deeper when the customer said 'I'll think about it' instead of ending the call." },
+      { rating: "Good", text: "Professional and clear communication. Good use of the rebuttals when the customer compared pricing with another provider." },
+      { rating: "Good", text: "Solid call execution. Properly verified address and service details. Could improve energy level during the pitch — came across slightly monotone." }
+    ],
+    insights: {
+      great: [
+        { title: "Commission Achieved", text: "You met all bonus thresholds this cycle — 20.53% conversion, 35.29% attach, and 93.75% QA. Great all-around performance." },
+        { title: "High Volume Producer", text: "151 calls is the highest call volume among tenured agents. You're putting in the work and staying consistent." }
+      ],
+      improve: [
+        { title: "Handle Hesitation Better", text: "QA flagged a missed opportunity when a customer said 'I'll think about it.' Don't let these slip — ask a follow-up question to uncover the real concern." },
+        { title: "Energy & Enthusiasm", text: "One audit noted a slightly monotone delivery. Injecting more energy, especially early in the call, can improve engagement and conversion." }
+      ],
+      actions: [
+        "When a customer says 'I'll think about it,' respond with: 'Absolutely — what specifically would you like to think over? I might be able to help right now.'",
+        "Try standing up or smiling during calls — it naturally boosts your vocal energy.",
+        "Your LT at 5.88% is low. Aim to mention lawn treatment on every qualifying call."
+      ]
+    }
+  },
+  {
+    name: "Jean Pomperada",
+    initials: "JP",
+    color: "#ec4899",
+    training: false,
+    tl: null,
+    prev: { conv: null, calls: 0, wins: 0, attach: null, mow: 0, lt: null, qa: 100, qaCount: 2 },
+    curr: null,
+    commissionMet: false,
+    commissionReason: "No sales data (0 calls taken)",
+    qaComments: [
+      { rating: "Excellent", text: "Flawless call execution. Agent followed the script perfectly while still sounding natural. Excellent empathy when the customer expressed concern about cost." },
+      { rating: "Excellent", text: "Outstanding service recovery — turned a frustrated customer into a confirmed booking. Great listening skills and patience." }
+    ],
+    insights: {
+      great: [
+        { title: "Perfect QA Score", text: "100% QA across 2 audits — the highest on the team. When you're on calls, your quality is impeccable." },
+        { title: "Excellent Customer Handling", text: "Both audits highlight your empathy, patience, and natural delivery. These are rare skills — keep leveraging them." }
+      ],
+      improve: [
+        { title: "Zero Calls This Cycle", text: "No calls logged means no opportunity to convert. If this was due to scheduling or system issues, let's resolve it. If absence-related, we need to get you back on the phones." },
+        { title: "Commission Not Met", text: "Despite excellent quality, commission requires actual sales. We need volume to pair with your skill." }
+      ],
+      actions: [
+        "Confirm your Five9 login and schedule are set up correctly for the next cycle.",
+        "Target at least 40-50 calls in the next cycle to give yourself a fair shot at commission.",
+        "Your quality is not the issue — focus purely on availability and call volume."
+      ]
+    }
+  },
+  {
+    name: "Keryx Macalinao",
+    initials: "KM",
+    color: "#14b8a6",
+    training: false,
+    tl: null,
+    prev: { conv: 0.1912, calls: 68, wins: 13, attach: 0.6154, mow: 13, lt: 0.0769, qa: 88, qaCount: 4 },
+    curr: null,
+    commissionMet: true,
+    commissionReason: null,
+    qaComments: [
+      { rating: "Good", text: "Good overall performance. Agent asked qualifying questions and guided the customer through the booking process smoothly." },
+      { rating: "Good", text: "Properly handled a multi-service inquiry. Could be more confident when presenting pricing — slight hesitation noticed." },
+      { rating: "Good", text: "Consistent quality. All required steps followed. Recommend working on pacing — some parts of the call felt rushed." },
+      { rating: "Good", text: "Reliable call quality. Agent verified all details and set proper expectations for service timeline." }
+    ],
+    insights: {
+      great: [
+        { title: "Attach Rate Star", text: "61.54% attach rate is the highest on the entire team. You're exceptional at bundling additional services — this is a major strength." },
+        { title: "Commission Achieved", text: "Met all thresholds: 19.12% conversion, 61.54% attach, and 88% QA. Solid and consistent." }
+      ],
+      improve: [
+        { title: "Confidence on Pricing", text: "QA noted slight hesitation when presenting pricing. Own the numbers — if you hesitate, the customer will too. Practice stating the price with confidence." },
+        { title: "Call Pacing", text: "Some calls felt rushed. Take a breath between sections. Customers appreciate a natural pace — it builds trust and gives them time to process." }
+      ],
+      actions: [
+        "Practice your pricing delivery out loud — say the price as a statement, not a question.",
+        "Add a 2-second pause after presenting each service option. Let the customer absorb before moving on.",
+        "Your attach rate is elite — share your bundling technique with the team during the next huddle."
+      ]
+    }
+  },
+  {
+    name: "Lumbani Kanyinji",
+    initials: "LK",
+    color: "#f59e0b",
+    training: false,
+    tl: null,
+    prev: { conv: 0.4615, calls: 13, wins: 6, attach: 0.3333, mow: 6, lt: 0, qa: 95, qaCount: 4 },
+    curr: null,
+    commissionMet: false,
+    commissionReason: "Attach 33.33% below 35% threshold",
+    qaComments: [
+      { rating: "Good", text: "Agent handled the call well with good product knowledge. Properly addressed the customer's timeline concerns and set expectations." },
+      { rating: "Good", text: "Nice rapport building at the start of the call. Transitioned smoothly into needs assessment. Could improve on the closing sequence." },
+      { rating: "Excellent", text: "Excellent call — agent went above and beyond explaining the service guarantee. Customer was very satisfied and booked immediately." },
+      { rating: "Needs Improvement", text: "Missed the opportunity to offer add-on services. Customer had a large property that would have been a perfect fit for multiple services." }
+    ],
+    insights: {
+      great: [
+        { title: "Highest Conversion Rate", text: "46.15% conversion is the highest on the team by far. Nearly 1 in 2 calls results in a win. Your closing ability is exceptional." },
+        { title: "Strong QA at 95%", text: "Excellent quality with 95% across 4 audits. Your calls are professional, knowledgeable, and customer-focused." }
+      ],
+      improve: [
+        { title: "Very Low Call Volume", text: "Only 13 calls this cycle is concerning. Even with a great conversion rate, low volume limits your total output and commission potential." },
+        { title: "Attach Just Below Threshold", text: "33.33% attach — so close to the 35% bonus. QA noted a missed upsell on a large property. One more attach would have pushed you over." }
+      ],
+      actions: [
+        "Prioritize availability — aim for at least 50+ calls next cycle to maximize your high conversion rate.",
+        "For every confirmed mowing, ask: 'Since we'll already be at your property, would you also like [fertilization/cleanup/hedge trimming]?'",
+        "Review the missed upsell flagged by QA — large properties are prime attach opportunities."
+      ]
+    }
+  },
+  {
+    name: "Mary Joy Oarde",
+    initials: "MO",
+    color: "#ef4444",
+    training: false,
+    tl: null,
+    prev: { conv: 0.1226, calls: 155, wins: 19, attach: 0.2353, mow: 17, lt: 0.0588, qa: 90, qaCount: 4 },
+    curr: null,
+    commissionMet: false,
+    commissionReason: "Conversion 12.26% below 15% threshold",
+    qaComments: [
+      { rating: "Needs Improvement", text: "Agent needs to work on active listening — customer repeated their address twice. Also missed an opportunity to confirm service frequency preference." },
+      { rating: "Good", text: "Improved energy compared to previous audits. Good product explanation. Could strengthen the closing by being more direct with the ask." },
+      { rating: "Good", text: "Nice job handling a complex multi-property inquiry. All details captured accurately. Keep building on this momentum." },
+      { rating: "Good", text: "Professional and courteous throughout. Recommend practicing a more confident closing technique — the ask felt tentative." }
+    ],
+    insights: {
+      great: [
+        { title: "Highest Call Volume", text: "155 calls — the most on the team. Your dedication and work ethic are clear. You're showing up and putting in the effort." },
+        { title: "Good QA Score", text: "90% QA is solid and above the 86% threshold. Your call quality is reliable and consistent." }
+      ],
+      improve: [
+        { title: "Conversion Below Threshold", text: "12.26% is below the 15% bonus threshold. With 155 calls, even a small improvement in closing technique could yield significantly more wins." },
+        { title: "Active Listening", text: "QA flagged that a customer had to repeat their address. Stay fully engaged — take notes during the call and confirm key details back." }
+      ],
+      actions: [
+        "Practice a direct close: after your pitch, say 'Let's get you scheduled — does [date] work?' instead of asking 'Would you like to proceed?'",
+        "Repeat the customer's address and key details back to them to show you're listening and to avoid errors.",
+        "Attach rate at 23.53% also needs improvement — add a service mention to your confirmation script.",
+        "With your volume, improving conversion by just 3% would mean ~5 more wins per cycle."
+      ]
+    }
+  },
+  {
+    name: "Andrie Yanesa",
+    initials: "AY",
+    color: "#06b6d4",
+    training: true,
+    tl: "Katie Glover",
+    prev: { conv: 0.1774, calls: 62, wins: 11, attach: 0.1111, mow: 9, lt: 0.1111, qa: 92.33, qaCount: 3 },
+    curr: null,
+    commissionMet: false,
+    commissionReason: "Training — Attach 11.11% below threshold",
+    qaComments: [
+      { rating: "Good", text: "Good energy and rapport. Agent is showing improvement in call control. Needs to be more consistent with the pitch structure — skipped the value proposition on this call." },
+      { rating: "Good", text: "Handled a price objection well by redirecting to service quality. Good instincts. Continue refining the transition from needs assessment to pitch." },
+      { rating: "Excellent", text: "Outstanding improvement — this was a textbook call. Clear intro, proper qualifying, smooth pitch, and confident close. Keep this up." }
+    ],
+    insights: {
+      great: [
+        { title: "Strong QA at 92.33%", text: "Well above the 86% threshold as a new hire. Your latest audit was rated Excellent — shows rapid improvement in call quality." },
+        { title: "Good Conversion Start", text: "17.74% conversion is solid for a training agent and above the bonus threshold. You're closing well for your experience level." }
+      ],
+      improve: [
+        { title: "Attach Rate Critical", text: "11.11% attach is very low. You're winning sales but not adding services. This should be your #1 focus area." },
+        { title: "Pitch Consistency", text: "QA noted you skipped the value proposition on one call. The pitch structure exists for a reason — follow it every time until it's second nature." }
+      ],
+      actions: [
+        "After every mowing confirmation, say: 'Most of our customers also add [fertilization/leaf removal] — would you like me to include that?'",
+        "Practice the full pitch flow 3 times before your shift starts — intro, qualify, value prop, pitch, close.",
+        "Your LT at 11.11% is actually good — keep offering lawn treatments as part of your attach routine."
+      ]
+    }
+  },
+  {
+    name: "Cassandra Ramiro",
+    initials: "CR",
+    color: "#a855f7",
+    training: true,
+    tl: "Mae Garcia",
+    prev: { conv: 0.2252, calls: 111, wins: 25, attach: 0.3846, mow: 13, lt: 0.0385, qa: 90, qaCount: 2 },
+    curr: null,
+    commissionMet: false,
+    commissionReason: "Training — evaluating against bonus thresholds",
+    qaComments: [
+      { rating: "Good", text: "Solid call handling. Agent followed the process well and captured all required information. Could improve transitions between call sections." },
+      { rating: "Good", text: "Good energy and professionalism. Handled a callback request properly. Work on making the pitch sound more conversational rather than scripted." }
+    ],
+    insights: {
+      great: [
+        { title: "Strong Conversion", text: "22.52% conversion with 111 calls is excellent for a training agent. You're already outperforming several tenured agents." },
+        { title: "Near-Threshold Attach", text: "38.46% attach rate exceeds the 35% bonus threshold. You're naturally good at bundling services — rare for a new hire." }
+      ],
+      improve: [
+        { title: "Conversational Delivery", text: "QA noted your pitch sounds slightly scripted. The content is right, but work on making it flow naturally. Talk to the customer, don't read to them." },
+        { title: "Low LT Rate", text: "3.85% lawn treatment is low. You're great at attaching other services — now add LT to your pitch rotation." }
+      ],
+      actions: [
+        "Practice your pitch without looking at the script — internalize it so it sounds like a conversation.",
+        "Add lawn treatment as your go-to upsell after mowing confirmation. Your attach skills will carry over.",
+        "Great volume at 111 calls — maintain this pace and you'll be one of the top producers."
+      ]
+    }
+  },
+  {
+    name: "Dominique Tabaque",
+    initials: "DT",
+    color: "#f43f5e",
+    training: true,
+    tl: "Katie Glover",
+    prev: { conv: 0.0794, calls: 63, wins: 5, attach: 0.40, mow: 5, lt: 0, qa: 71.33, qaCount: 3 },
+    curr: null,
+    commissionMet: false,
+    commissionReason: "Training — Conversion 7.94% and QA 71.33% below thresholds",
+    qaComments: [
+      { rating: "Needs Improvement", text: "Agent struggled with call control — allowed the customer to go off-topic for over a minute without redirecting. Needs to practice guiding the conversation." },
+      { rating: "Needs Improvement", text: "Missed several key steps in the call flow. Did not verify the customer's address or confirm service area. These are critical compliance items." },
+      { rating: "Good", text: "Improvement seen in this call — agent used proper greeting and followed the intro script. Still needs work on the closing technique, but moving in the right direction." }
+    ],
+    insights: {
+      great: [
+        { title: "Decent Attach Rate", text: "40% attach on 5 wins shows you can bundle when you do close. That's a good foundation to build on." },
+        { title: "Showing Improvement", text: "Your latest QA audit was rated Good — up from two Needs Improvements. You're heading in the right direction." }
+      ],
+      improve: [
+        { title: "Conversion Needs Significant Work", text: "7.94% conversion is well below the 15% threshold. With 63 calls and only 5 wins, we need to focus on your pitch effectiveness and closing skills." },
+        { title: "QA Below Standard", text: "71.33% QA is below the 86% threshold. Missing compliance steps like address verification is a serious issue that must be corrected immediately." }
+      ],
+      actions: [
+        "PRIORITY: Always verify the customer's address and service area — this is non-negotiable for compliance.",
+        "Practice redirecting off-topic customers: 'I appreciate that — to make sure I get you the best service, let me confirm a few details.'",
+        "Shadow a top performer (Keryx or Cassandra) for 30 minutes to observe their call flow and closing technique.",
+        "Focus on completing every step of the call flow checklist — quality will drive conversion naturally."
+      ]
+    }
+  },
+  {
+    name: "Kenneth Banan",
+    initials: "KB",
+    color: "#22c55e",
+    training: true,
+    tl: "Melissa Maier",
+    prev: { conv: 0.1781, calls: 73, wins: 13, attach: 0.4286, mow: 14, lt: 0.0714, qa: 90, qaCount: 3 },
+    curr: null,
+    commissionMet: false,
+    commissionReason: "Training — evaluating against bonus thresholds",
+    qaComments: [
+      { rating: "Good", text: "Agent showed strong product knowledge and handled a complex multi-service inquiry well. Recommend working on pace — slightly fast during the pricing section." },
+      { rating: "Good", text: "Consistent performance. Proper compliance steps followed. Good objection handling when the customer mentioned a competitor." },
+      { rating: "Excellent", text: "Excellent call — confident delivery, perfect pacing, and closed a difficult customer. One of the best calls reviewed this cycle." }
+    ],
+    insights: {
+      great: [
+        { title: "Strong All-Around Performance", text: "17.81% conversion, 42.86% attach, and 90% QA — you're meeting or exceeding thresholds across the board as a training agent. Impressive." },
+        { title: "Excellent Call Quality", text: "Your latest audit was rated Excellent with 'one of the best calls reviewed this cycle.' You're demonstrating tenured-level skill." }
+      ],
+      improve: [
+        { title: "Pacing on Pricing", text: "QA noted you're slightly fast during the pricing section. Slow down here — pricing is where customers make their decision. Give them time to absorb." },
+        { title: "Lawn Treatment Could Grow", text: "7.14% LT is a start but there's room to grow. With your strong attach skills, adding LT as a standard offer should come naturally." }
+      ],
+      actions: [
+        "Slow down by 20% when you reach the pricing section. Try pausing after stating each price.",
+        "Add lawn treatment to every call where the customer has a lawn service — it should be as automatic as mowing.",
+        "You're on track for early endorsement — maintain this performance into the next cycle."
+      ]
+    }
+  },
+  {
+    name: "Maureen Tolentino",
+    initials: "MT",
+    color: "#d946ef",
+    training: true,
+    tl: "Mae Garcia",
+    prev: { conv: 0.1553, calls: 103, wins: 16, attach: 0.1333, mow: 15, lt: 0, qa: 61, qaCount: 2 },
+    curr: { conv: 0.32, calls: 25, wins: 8 },
+    commissionMet: false,
+    commissionReason: "Training — QA 61% critically below threshold",
+    qaComments: [
+      { rating: "Needs Improvement", text: "Multiple compliance steps missed — no address verification, no service confirmation, and the call ended abruptly without a proper closing. Agent needs immediate remediation on call flow basics." },
+      { rating: "Needs Improvement", text: "Agent was polite but lacked structure. The call felt disorganized — jumped between topics without following the standard flow. Customer had to ask clarifying questions that should have been addressed proactively." }
+    ],
+    insights: {
+      great: [
+        { title: "Current Cycle Surge", text: "32% conversion on 25 calls in the current cycle is a strong start. If this momentum continues, you'll be one of the top converters." },
+        { title: "Good Call Volume", text: "103 calls in the previous cycle shows strong work ethic. You're not afraid to be on the phones." }
+      ],
+      improve: [
+        { title: "QA Critically Low", text: "61% QA is the lowest on the team and well below the 86% threshold. Both audits flagged compliance issues. This needs immediate and sustained improvement." },
+        { title: "Call Structure", text: "Your calls lack consistent structure. Following the standard call flow isn't optional — it ensures compliance and builds customer confidence." }
+      ],
+      actions: [
+        "URGENT: Print or have the call flow checklist visible during every call. Check off each step as you go.",
+        "Always verify: (1) Customer name, (2) Address, (3) Service area confirmation, (4) Pricing, (5) Proper closing.",
+        "Request a QA coaching session with your TL to walk through the flagged calls and identify exactly where you're going off-track.",
+        "Your conversion shows you can sell — now pair that skill with quality execution."
+      ]
+    }
+  },
+  {
+    name: "Rona Doque",
+    initials: "RD",
+    color: "#0ea5e9",
+    training: true,
+    tl: "Mae Garcia",
+    prev: { conv: 0.2784, calls: 97, wins: 27, attach: 0.5517, mow: 29, lt: 0.1724, qa: 95, qaCount: 1 },
+    curr: null,
+    commissionMet: false,
+    commissionReason: "Training — evaluating against bonus thresholds",
+    qaComments: [
+      { rating: "Excellent", text: "Exceptional call — agent demonstrated outstanding product knowledge, confident delivery, and seamless objection handling. One of the strongest training agent calls this cycle." }
+    ],
+    insights: {
+      great: [
+        { title: "Top Training Performer", text: "27.84% conversion, 55.17% attach, 17.24% LT, and 95% QA — you're the top-performing training agent by every metric. These are tenured-level numbers." },
+        { title: "Exceptional Attach & LT", text: "55.17% attach and 17.24% LT are both team-leading. You naturally bundle services and drive lawn treatment — exactly what we want to see." }
+      ],
+      improve: [
+        { title: "Only 1 QA Audit", text: "With only 1 audit this cycle, the 95% score is promising but the sample is small. We need more audits to confirm consistency." },
+        { title: "Sustain This Level", text: "The risk at your level is complacency. The numbers are great — the challenge is maintaining them cycle after cycle." }
+      ],
+      actions: [
+        "Keep doing exactly what you're doing. Your metrics speak for themselves.",
+        "Consider mentoring newer agents (Dominique, Maureen) — teaching reinforces your own skills.",
+        "Push for 100+ calls next cycle to maximize your conversion and attach rates at scale.",
+        "You're the strongest endorsement candidate — maintain this performance for a smooth transition."
+      ]
+    }
+  }
+];
+
+function fmtPct(v) {
+  if (v === null || v === undefined) return '—';
+  return (v * 100).toFixed(2) + '%';
+}
+
+function fmtQa(v) {
+  if (v === null || v === undefined) return '—';
+  return v.toFixed(2) + '%';
+}
+
+function metClass(val, threshold, isQa) {
+  if (val === null || val === undefined) return 'neutral-color';
+  const v = isQa ? val : val * 100;
+  const t = isQa ? threshold : threshold * 100;
+  return v >= t ? 'met-color' : 'not-met-color';
+}
+
+function ratingDotClass(rating) {
+  const r = rating.toLowerCase();
+  if (r.includes('excellent')) return 'rating-excellent';
+  if (r.includes('good')) return 'rating-good';
+  return 'rating-ni';
+}
+
+function renderAgent(agent) {
+  const p = agent.prev;
+  const convDisplay = p.conv !== null ? fmtPct(p.conv) : '—';
+  const attachDisplay = p.attach !== null ? fmtPct(p.attach) : '—';
+  const ltDisplay = p.lt !== null ? fmtPct(p.lt) : '—';
+  const qaDisplay = p.qa !== null ? fmtQa(p.qa) : '—';
+
+  let currHtml = '';
+  if (agent.curr) {
+    currHtml = `
+      <div class="section-title">📈 Current Cycle Progress (partial)</div>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="label">Conversion</div>
+          <div class="value met-color">${fmtPct(agent.curr.conv)}</div>
+          <div class="detail">${agent.curr.wins} wins / ${agent.curr.calls} calls</div>
+        </div>
+      </div>`;
+  }
+
+  const subtitle = agent.training ? `Training Agent — under ${agent.tl}` : 'Tenured Agent';
+
+  return `
+    <div class="agent-header">
+      <div class="agent-avatar" style="background:${agent.color}">${agent.initials}</div>
+      <div>
+        <h2>${agent.name}</h2>
+        <div class="subtitle">${subtitle}</div>
+      </div>
+      <div class="commission-badge ${agent.commissionMet ? 'met' : 'not-met'}">
+        ${agent.commissionMet ? '✓ COMMISSION MET' : '✗ COMMISSION NOT MET'}
+      </div>
+    </div>
+
+    <div class="section-title">📊 Previous Cycle Metrics (3/15 – 3/28)</div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="label">Conversion</div>
+        <div class="value ${metClass(p.conv, 0.15, false)}">${convDisplay}</div>
+        <div class="detail">${p.wins} wins / ${p.calls} calls</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">All-In Attach</div>
+        <div class="value ${metClass(p.attach, 0.35, false)}">${attachDisplay}</div>
+        <div class="detail">${p.mow} mow services</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Lawn Treatment</div>
+        <div class="value ${metClass(p.lt, 0.06, false)}">${ltDisplay}</div>
+        <div class="detail">LT add-on rate</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Quality Score</div>
+        <div class="value ${metClass(p.qa, 86, true)}">${qaDisplay}</div>
+        <div class="detail">${p.qaCount} audit${p.qaCount !== 1 ? 's' : ''} this cycle</div>
+      </div>
+    </div>
+
+    ${currHtml}
+
+    <div class="section-title">✅ What Went Great</div>
+    <div class="insights-grid">
+      ${agent.insights.great.map(i => `
+        <div class="insight-card great">
+          <h4>${i.title}</h4>
+          <p>${i.text}</p>
+        </div>`).join('')}
+    </div>
+
+    <div class="section-title">🔧 Areas to Improve</div>
+    <div class="insights-grid">
+      ${agent.insights.improve.map(i => `
+        <div class="insight-card improve">
+          <h4>${i.title}</h4>
+          <p>${i.text}</p>
+        </div>`).join('')}
+    </div>
+
+    <div class="section-title">🎧 QA Audit Highlights</div>
+    <div class="qa-quotes">
+      ${agent.qaComments.map(q => `
+        <div class="qa-quote">
+          <div class="rating-dot ${ratingDotClass(q.rating)}"></div>
+          <div>
+            <div class="quote-text">${q.text}</div>
+            <div class="quote-rating" style="color:${q.rating.toLowerCase().includes('excellent') ? '#4ade80' : q.rating.toLowerCase().includes('good') ? '#3b82f6' : '#f87171'}">${q.rating}</div>
+          </div>
+        </div>`).join('')}
+    </div>
+
+    <div class="section-title">🎯 Action Items for Next Cycle</div>
+    <div class="action-items">
+      <h4>Focus Areas</h4>
+      <ul>
+        ${agent.insights.actions.map(a => `<li>${a}</li>`).join('')}
+      </ul>
+    </div>
+
+    ${agent.commissionMet === false && agent.commissionReason ? `
+    <div style="background:#1a1d2e;border:1px solid #f8717133;border-radius:10px;padding:14px 18px;margin-bottom:20px;">
+      <span style="color:#f87171;font-weight:700;font-size:13px;">Commission Note:</span>
+      <span style="color:#b0b4c8;font-size:13px;"> ${agent.commissionReason}</span>
+    </div>` : ''}
+
+    <a class="form-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdcDelIpMsLNTYS6h_YzblWhtsgt-cZh2xFfR1uzyuhUDyxsw/viewform" target="_blank">
+      📝 CLICK HERE to fill out the ${agent.name.split(' ')[0]}'s 1-on-1 and Coaching Log
+    </a>
+  `;
+}
+
+function init() {
+  const tabsEl = document.getElementById('agentTabs');
+  const contentEl = document.getElementById('agentContent');
+
+  AGENTS.forEach((agent, idx) => {
+    const tab = document.createElement('div');
+    tab.className = 'agent-tab' + (idx === 0 ? ' active' : '') + (agent.training ? ' training' : '');
+    tab.textContent = agent.name.split(' ')[0];
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.agent-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      contentEl.innerHTML = renderAgent(agent);
+    });
+    tabsEl.appendChild(tab);
+  });
+
+  contentEl.innerHTML = renderAgent(AGENTS[0]);
+}
+
+init();
+</script>
+</body>
+</html>
